@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -t .
+python3 -B -m dependabot_config_check samples/valid.yml
+python3 -B -m dependabot_config_check --json samples/valid.yml
+expect() {
+  expected=$1
+  shift
+  actual=0
+  python3 -B -m dependabot_config_check "$@" || actual=$?
+  [ "$actual" -eq "$expected" ]
+}
+expect 1 samples/fail.yml
+expect 2 samples/anchor.yml
+expect 2
+expect 2 samples/nonexistent.yml
+[ -z "$(find . -type d -name __pycache__ -print)" ]
