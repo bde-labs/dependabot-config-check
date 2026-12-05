@@ -1,0 +1,34 @@
+version: 2
+updates:
+  - package-ecosystem: hex
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 0
+  - package-ecosystem: npm
+    directory: /apps/*
+    schedule:
+      interval: cron
+  - package-ecosystem: docker
+    directory: /
+    cooldown:
+      semver-major-days: 7
+    schedule:
+      interval: daily
+      day: monday
+    groups:
+      NPM dependencies:
+        dependency-type: production
+        group-by: dependency-name
+        patterns: []
+  - package-ecosystem: npm
+    directory: /other
+    cooldown:
+      default-days: 0
+    schedule:
+      interval: weekly
+    pull-request-branch-name:
+      prefix: "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxy"
+      max-length: 19
+      template: "{prefix}/{bogus}"
