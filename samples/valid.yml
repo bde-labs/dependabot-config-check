@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    groups:
+      front_end:
+        patterns: ["web*"]
+    pull-request-branch-name:
+      template: "{prefix}/{package_manager}/{name}"
+  - package-ecosystem: docker
+    directories: ["/apps/*", "/services/*"]
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 0
